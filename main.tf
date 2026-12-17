@@ -143,7 +143,7 @@ resource "aws_eip" "jenkins_eip" {
   instance = aws_instance.jenkins_instance.id
 
   # Making sure it is inside the VPC
-  vpc = true
+  domain = "vpc"
 
   # Setting the tag Name to jenkins_eip
   tags = {
