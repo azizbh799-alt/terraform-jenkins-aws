@@ -153,6 +153,41 @@ terraform destroy -var="my_ip=YOUR_PUBLIC_IP"
 - Terraform state files must be excluded from version control.
 - Public access to Jenkins should be secured with appropriate authentication and HTTPS before production use.
 
+
+## Architecture Overview
+
+The following diagram illustrates the AWS infrastructure deployed using Terraform.
+
+![AWS Jenkins Infrastructure Architecture](./Project_Topology.webp)
+
+### Architecture Components
+
+| Component | Description |
+|---|---|
+| VPC | Isolated AWS network |
+| Internet Gateway | Enables internet connectivity |
+| Public Subnet | Hosts the Jenkins EC2 instance |
+| Route Table | Routes internet traffic through the IGW |
+| Security Group | Controls inbound traffic |
+| EC2 Instance | Hosts the Jenkins server |
+| Elastic IP | Provides a static public IP |
+| SSH Key Pair | Enables secure server administration |
+
+### Network Traffic Flow
+
+**1. Jenkins Access (HTTP)**
+
+Internet → Public IP → Security Group (Port 8080) → Jenkins EC2
+
+**2. Administrative Access (SSH)**
+
+Administrator → Public IP → Security Group (Port 22) → Jenkins EC2
+
+### Infrastructure Deployment
+
+All AWS resources are provisioned and managed using Terraform, while Jenkins installation is automated through a Bash script executed during EC2 initialization.
+
+
 ## Learning Objectives
 
 Through this project, I practiced:
