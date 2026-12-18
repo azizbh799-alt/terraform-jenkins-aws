@@ -234,15 +234,7 @@ terraform destroy -var="my_ip=YOUR_PUBLIC_IP"
 ```
 
 Confirm the operation when prompted.
-## Architecture
 
-<p align="center">
-  <img
-    src="./Project_Topology.webp"
-    alt="AWS Jenkins Deployment Architecture"
-    width="100%"
-  />
-</p>
 
 ## Learning Objectives
 
